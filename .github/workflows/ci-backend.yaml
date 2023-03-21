@@ -35,5 +35,8 @@ jobs:
       - name: Run Go Vet
         run: cd backend && go vet ./... && cd ..
 
-      - name: Run Tests
+      - name: Run Unit Tests
+        run: make test_unit_backend
+
+      - name: Run Integration Tests
         run: make test_integration ENV=test

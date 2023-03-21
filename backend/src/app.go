@@ -14,16 +14,23 @@ import (
 )
 
 type ScheduliiApp struct {
-	db        *pgxpool.Pool
-	ginEngine *gin.Engine
-	router    routes.Router
+	db          *pgxpool.Pool
+	ginEngine   *gin.Engine
+	router      routes.Router
+	oauthRouter routes.OauthRouter
 }
 
-func NewScheduliiApp(db *pgxpool.Pool, ginEngine *gin.Engine, router routes.Router) ScheduliiApp {
+func NewScheduliiApp(
+	db *pgxpool.Pool,
+	ginEngine *gin.Engine,
+	router routes.Router,
+	oauthRouter routes.OauthRouter,
+) ScheduliiApp {
 	app := ScheduliiApp{
-		db:        db,
-		ginEngine: ginEngine,
-		router:    router,
+		db:          db,
+		ginEngine:   ginEngine,
+		router:      router,
+		oauthRouter: oauthRouter,
 	}
 	app.setup()
 	return app
@@ -36,7 +43,9 @@ func (sa *ScheduliiApp) setup() {
 	sa.ginEngine.Use(sessions.Sessions("schedulii", store))
 	sa.ginEngine.Use(gin.Logger())
 	sa.ginEngine.Use(middleware.CORSMiddleware)
+
 	sa.router.SetupRoutes()
+	sa.oauthRouter.SetupOauthRoutes()
 }
 
 func (sa *ScheduliiApp) Run() error {

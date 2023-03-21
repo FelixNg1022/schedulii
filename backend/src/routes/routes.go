@@ -1,12 +1,10 @@
 package routes
 
 import (
-	"schedulii/src/handlers"
-	"schedulii/src/handlers/google"
-	"schedulii/src/middleware"
-
 	"github.com/gin-gonic/contrib/static"
 	"github.com/gin-gonic/gin"
+
+	"schedulii/src/handlers"
 )
 
 type Router struct {
@@ -35,16 +33,6 @@ func (r *Router) SetupRoutes() {
 	r.ginEngine.Use(static.Serve("/", static.LocalFile("../../frontend/build", true)))
 
 	r.ginEngine.GET("/health", handlers.HealthCheck)
-
-	r.ginEngine.GET("/googleAuth", google.GoogleOauthLoginHandler)
-	r.ginEngine.GET("/googleCallback", google.GoogleCallbackHandler)
-	googleAuth := r.ginEngine.Group("/google")
-	googleAuth.Use(middleware.CheckGoogleAuthenticated)
-	{
-		googleAuth.GET("/calendars", google.UserCalendarListHandler)
-		googleAuth.GET("/events", google.UserCalendarEventsHandler)
-		googleAuth.GET("/userInfo", google.UserInfoHandler)
-	}
 
 	login := r.ginEngine.Group("/login")
 	{

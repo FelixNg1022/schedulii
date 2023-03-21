@@ -6,6 +6,7 @@ package main
 import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/wire"
+
 	"schedulii/src/db"
 	"schedulii/src/handlers"
 	"schedulii/src/models"
@@ -33,7 +34,10 @@ var AppSet = wire.NewSet(
 	services.NewUserService,
 	handlers.NewUserHandler,
 
+	handlers.NewGoogleOauthHandler,
+
 	routes.NewRouter,
+	routes.NewOauthRouter,
 	NewScheduliiApp,
 )
 

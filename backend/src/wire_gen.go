@@ -35,10 +35,12 @@ func InitializeApp() (ScheduliiApp, error) {
 	groupService := services.NewGroupService(groupRepository)
 	groupHandler := handlers.NewGroupHandler(groupService)
 	router := routes.NewRouter(engine, userHandler, eventHandler, groupHandler)
-	scheduliiApp := NewScheduliiApp(pool, engine, router)
+	googleOauthHandler := handlers.NewGoogleOauthHandler()
+	oauthRouter := routes.NewOauthRouter(engine, googleOauthHandler)
+	scheduliiApp := NewScheduliiApp(pool, engine, router, oauthRouter)
 	return scheduliiApp, nil
 }
 
 // wire.go:
 
-var AppSet = wire.NewSet(db.NewDatabaseConnection, gin.Default, repositories.NewEventRepository, wire.Bind(new(models.Repository[models.Event]), new(*repositories.EventRepository)), services.NewEventService, handlers.NewEventHandler, repositories.NewGroupRepository, wire.Bind(new(models.Repository[models.Group]), new(*repositories.GroupRepository)), services.NewGroupService, handlers.NewGroupHandler, repositories.NewUserRepository, wire.Bind(new(models.Repository[models.User]), new(*repositories.UserRepository)), services.NewUserService, handlers.NewUserHandler, routes.NewRouter, NewScheduliiApp)
+var AppSet = wire.NewSet(db.NewDatabaseConnection, gin.Default, repositories.NewEventRepository, wire.Bind(new(models.Repository[models.Event]), new(*repositories.EventRepository)), services.NewEventService, handlers.NewEventHandler, repositories.NewGroupRepository, wire.Bind(new(models.Repository[models.Group]), new(*repositories.GroupRepository)), services.NewGroupService, handlers.NewGroupHandler, repositories.NewUserRepository, wire.Bind(new(models.Repository[models.User]), new(*repositories.UserRepository)), services.NewUserService, handlers.NewUserHandler, handlers.NewGoogleOauthHandler, routes.NewRouter, routes.NewOauthRouter, NewScheduliiApp)

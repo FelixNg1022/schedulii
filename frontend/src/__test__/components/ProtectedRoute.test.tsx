@@ -11,6 +11,7 @@ describe("Protected Route", () => {
     beforeEach(() => {
         validContext = {
             token: "invalid-token",
+            setToken: (): void => {},
             onLogin: (): void => {},
             onLogout: (): void => {}
         };
