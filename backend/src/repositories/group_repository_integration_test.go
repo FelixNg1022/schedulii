@@ -6,9 +6,10 @@ package repositories
 import (
 	"context"
 	"log"
-	"schedulii/src/db"
-	"schedulii/src/models"
 	"testing"
+
+	"schedulii/src/connectors/db"
+	"schedulii/src/models"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"

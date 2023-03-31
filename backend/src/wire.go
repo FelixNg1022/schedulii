@@ -7,7 +7,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/wire"
 
-	"schedulii/src/db"
+	"schedulii/src/connectors/db"
 	"schedulii/src/handlers"
 	"schedulii/src/models"
 	"schedulii/src/repositories"

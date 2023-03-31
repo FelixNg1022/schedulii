@@ -7,10 +7,11 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"schedulii/src/db"
-	"schedulii/src/models"
 	"testing"
 	"time"
+
+	"schedulii/src/connectors/db"
+	"schedulii/src/models"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"
