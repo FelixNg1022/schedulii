@@ -8,13 +8,13 @@ type EventService struct {
 	repository models.Repository[models.Event]
 }
 
-func NewEventService(repository models.Repository[models.Event]) EventService {
-	return EventService{
+func NewEventService(repository models.Repository[models.Event]) *EventService {
+	return &EventService{
 		repository: repository,
 	}
 }
 
-func (es *EventService) CreateEvent(event models.Event) error {
+func (es *EventService) Create(event models.Event) error {
 	err := es.repository.Create(event)
 	if err != nil {
 		return err
@@ -22,7 +22,7 @@ func (es *EventService) CreateEvent(event models.Event) error {
 	return nil
 }
 
-func (es *EventService) ReadEvent(event models.Event) (models.Event, error) {
+func (es *EventService) Read(event models.Event) (models.Event, error) {
 	event, err := es.repository.Read(event)
 	if err != nil {
 		return event, err
@@ -30,7 +30,7 @@ func (es *EventService) ReadEvent(event models.Event) (models.Event, error) {
 	return event, nil
 }
 
-func (es *EventService) UpdateEvent(event models.Event) error {
+func (es *EventService) Update(event models.Event) error {
 	err := es.repository.Update(event)
 	if err != nil {
 		return err

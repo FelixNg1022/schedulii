@@ -22,6 +22,7 @@ var AppSet = wire.NewSet(
 	repositories.NewEventRepository,
 	wire.Bind(new(models.Repository[models.Event]), new(*repositories.EventRepository)),
 	services.NewEventService,
+	wire.Bind(new(models.DataService[models.Event]), new(*services.EventService)),
 	handlers.NewEventHandler,
 
 	repositories.NewGroupRepository,

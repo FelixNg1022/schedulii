@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-var eventService EventService
+var eventService *EventService
 var mockEventRepository MockEventRepository
 var dummyEvent models.Event
 
@@ -55,7 +55,7 @@ func TestEventService(t *testing.T) {
 				return nil
 			}
 
-			err := eventService.CreateEvent(dummyEvent)
+			err := eventService.Create(dummyEvent)
 			assert.Nil(t, err)
 		},
 	)
@@ -67,7 +67,7 @@ func TestEventService(t *testing.T) {
 				return pgx.ErrNoRows
 			}
 
-			err := eventService.CreateEvent(dummyEvent)
+			err := eventService.Create(dummyEvent)
 			assert.Error(t, err)
 		},
 	)
@@ -79,7 +79,7 @@ func TestEventService(t *testing.T) {
 				return event, nil
 			}
 
-			result, err := eventService.ReadEvent(dummyEvent)
+			result, err := eventService.Read(dummyEvent)
 			assert.Nil(t, err)
 			assert.Equal(t, result, dummyEvent)
 		},
@@ -92,7 +92,7 @@ func TestEventService(t *testing.T) {
 				return event, pgx.ErrNoRows
 			}
 
-			_, err := eventService.ReadEvent(dummyEvent)
+			_, err := eventService.Read(dummyEvent)
 			assert.Error(t, err)
 		},
 	)
@@ -104,7 +104,7 @@ func TestEventService(t *testing.T) {
 				return nil
 			}
 
-			err := eventService.UpdateEvent(dummyEvent)
+			err := eventService.Update(dummyEvent)
 			assert.Nil(t, err)
 		},
 	)
@@ -116,7 +116,7 @@ func TestEventService(t *testing.T) {
 				return pgx.ErrNoRows
 			}
 
-			err := eventService.UpdateEvent(dummyEvent)
+			err := eventService.Update(dummyEvent)
 			assert.Error(t, err)
 		},
 	)

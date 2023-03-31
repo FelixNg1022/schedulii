@@ -33,5 +33,5 @@ func (gh *GroupHandler) HandleReadGroup() gin.HandlerFunc {
 		}
 		c.JSON(200, group)
 	}
-	return gin.HandlerFunc(fn)
+	return fn
 }
