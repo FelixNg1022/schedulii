@@ -6,9 +6,10 @@ package repositories
 import (
 	"context"
 	"log"
+	"testing"
+
 	"schedulii/src/db"
 	"schedulii/src/models"
-	"testing"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"
@@ -62,7 +63,7 @@ func TestGroupRepository_Read(t *testing.T) {
 	initGroupTest()
 
 	t.Run(
-		"Create group returns correctly",
+		"CreateEvent group returns correctly",
 		func(t *testing.T) {
 			var rowCount int
 			var err error
@@ -71,7 +72,7 @@ func TestGroupRepository_Read(t *testing.T) {
 			assert.Equal(t, 0, rowCount)
 
 			for i, data := range groupTestData {
-				err = groupRepository.Create(data)
+				err = groupRepository.CreateGroup(data)
 				if err != nil {
 					log.Fatalf("Error: %s", err)
 					t.Fail()
@@ -86,16 +87,16 @@ func TestGroupRepository_Read(t *testing.T) {
 	)
 
 	t.Run(
-		"Read group returns correctly",
+		"ReadEvent group returns correctly",
 		func(t *testing.T) {
 			for _, data := range groupTestData {
-				err := groupRepository.Create(data)
+				err := groupRepository.CreateGroup(data)
 				if err != nil {
 					log.Fatalf("Error: %s", err)
 					t.Fail()
 				}
 
-				group, readErr := groupRepository.Read(data)
+				group, readErr := groupRepository.ReadGroup(data)
 				if readErr != nil {
 					t.Fail()
 				}
@@ -107,10 +108,10 @@ func TestGroupRepository_Read(t *testing.T) {
 	)
 
 	t.Run(
-		"Update group returns correctly",
+		"UpdateEvent group returns correctly",
 		func(t *testing.T) {
 			for _, data := range groupTestData {
-				err := groupRepository.Create(data)
+				err := groupRepository.CreateGroup(data)
 				if err != nil {
 					log.Fatalf("Error: %s", err)
 					t.Fail()
@@ -119,13 +120,13 @@ func TestGroupRepository_Read(t *testing.T) {
 				updatedData := data
 				updatedData.GroupName = "NewName"
 
-				err = groupRepository.Update(updatedData)
+				err = groupRepository.UpdateGroup(updatedData)
 				if err != nil {
 					log.Fatalf("Error: %s", err)
 					t.Fail()
 				}
 
-				group, readErr := groupRepository.Read(updatedData)
+				group, readErr := groupRepository.ReadGroup(updatedData)
 				if readErr != nil {
 					t.Fail()
 				}

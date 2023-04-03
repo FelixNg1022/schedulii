@@ -18,7 +18,7 @@ func NewUserRepository(db *pgxpool.Pool) *UserRepository {
 	}
 }
 
-func (ur *UserRepository) Create(user models.User) error {
+func (ur *UserRepository) CreateUser(user models.User) error {
 	query := `
 		INSERT INTO users 
 		VALUES ($1)
@@ -34,7 +34,7 @@ func (ur *UserRepository) Create(user models.User) error {
 	return nil
 }
 
-func (ur *UserRepository) Read(user models.User) (models.User, error) {
+func (ur *UserRepository) ReadUser(user models.User) (models.User, error) {
 	query := `
 		SELECT * FROM users 
 		WHERE user_email = ($1)
@@ -51,8 +51,4 @@ func (ur *UserRepository) Read(user models.User) (models.User, error) {
 		return user, err
 	}
 	return user, nil
-}
-
-func (ur *UserRepository) Update(user models.User) error {
-	return nil
 }

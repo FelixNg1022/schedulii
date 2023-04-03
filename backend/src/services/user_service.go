@@ -5,17 +5,22 @@ import (
 )
 
 type UserService struct {
-	repository models.Repository[models.User]
+	repository UserRepositor
 }
 
-func NewUserService(repository models.Repository[models.User]) UserService {
-	return UserService{
+type UserRepositor interface {
+	CreateUser(user models.User) error
+	ReadUser(user models.User) (models.User, error)
+}
+
+func NewUserService(repository UserRepositor) *UserService {
+	return &UserService{
 		repository: repository,
 	}
 }
 
 func (us *UserService) CreateUser(user models.User) error {
-	err := us.repository.Create(user)
+	err := us.repository.CreateUser(user)
 	if err != nil {
 		return err
 	}
@@ -23,13 +28,9 @@ func (us *UserService) CreateUser(user models.User) error {
 }
 
 func (us *UserService) ReadUser(user models.User) (models.User, error) {
-	result, err := us.repository.Read(user)
+	result, err := us.repository.ReadUser(user)
 	if err != nil {
 		return result, err
 	}
 	return result, nil
-}
-
-func (us *UserService) UpdateUser(user models.User) error {
-	return nil
 }

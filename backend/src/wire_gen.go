@@ -11,7 +11,6 @@ import (
 	"github.com/google/wire"
 	"schedulii/src/db"
 	"schedulii/src/handlers"
-	"schedulii/src/models"
 	"schedulii/src/repositories"
 	"schedulii/src/routes"
 	"schedulii/src/services"
@@ -43,4 +42,4 @@ func InitializeApp() (ScheduliiApp, error) {
 
 // wire.go:
 
-var AppSet = wire.NewSet(db.NewDatabaseConnection, gin.Default, repositories.NewEventRepository, wire.Bind(new(models.Repository[models.Event]), new(*repositories.EventRepository)), services.NewEventService, wire.Bind(new(models.DataService[models.Event]), new(*services.EventService)), handlers.NewEventHandler, repositories.NewGroupRepository, wire.Bind(new(models.Repository[models.Group]), new(*repositories.GroupRepository)), services.NewGroupService, handlers.NewGroupHandler, repositories.NewUserRepository, wire.Bind(new(models.Repository[models.User]), new(*repositories.UserRepository)), services.NewUserService, handlers.NewUserHandler, handlers.NewGoogleOauthHandler, routes.NewRouter, routes.NewOauthRouter, NewScheduliiApp)
+var AppSet = wire.NewSet(db.NewDatabaseConnection, gin.Default, repositories.NewEventRepository, wire.Bind(new(services.EventRepositor), new(*repositories.EventRepository)), services.NewEventService, wire.Bind(new(handlers.EventServicer), new(*services.EventService)), handlers.NewEventHandler, repositories.NewGroupRepository, wire.Bind(new(services.GroupRepositor), new(*repositories.GroupRepository)), services.NewGroupService, wire.Bind(new(handlers.GroupServicer), new(*services.GroupService)), handlers.NewGroupHandler, repositories.NewUserRepository, wire.Bind(new(services.UserRepositor), new(*repositories.UserRepository)), services.NewUserService, wire.Bind(new(handlers.UserServicer), new(*services.UserService)), handlers.NewUserHandler, handlers.NewGoogleOauthHandler, routes.NewRouter, routes.NewOauthRouter, NewScheduliiApp)

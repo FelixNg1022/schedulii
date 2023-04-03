@@ -9,10 +9,15 @@ import (
 )
 
 type EventHandler struct {
-	s models.DataService[models.Event]
+	s EventServicer
 }
 
-func NewEventHandler(s models.DataService[models.Event]) EventHandler {
+type EventServicer interface {
+	CreateEvent(event models.Event) error
+	ReadEvent(event models.Event) (models.Event, error)
+}
+
+func NewEventHandler(s EventServicer) EventHandler {
 	return EventHandler{
 		s: s,
 	}
@@ -26,7 +31,7 @@ func (h *EventHandler) HandleReadEvent() gin.HandlerFunc {
 			c.JSON(http.StatusBadRequest, gin.H{"query error": err.Error()})
 			return
 		}
-		event, err := h.s.Read(e)
+		event, err := h.s.ReadEvent(e)
 		if err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"read error": err.Error()})
 			return
@@ -43,7 +48,7 @@ func (h *EventHandler) HandleCreateEvent() gin.HandlerFunc {
 			c.JSON(http.StatusBadRequest, gin.H{"request body invalid": err.Error()})
 			return
 		}
-		err = h.s.Create(e)
+		err = h.s.CreateEvent(e)
 		if err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"create error": err.Error()})
 			return

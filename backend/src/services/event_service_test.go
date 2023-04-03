@@ -20,15 +20,15 @@ var mockCreateEvent func(event models.Event) error
 var mockReadEvent func(event models.Event) (models.Event, error)
 var mockUpdateEvent func(event models.Event) error
 
-func (mock *MockEventRepository) Create(event models.Event) error {
+func (mock *MockEventRepository) CreateEvent(event models.Event) error {
 	return mockCreateEvent(event)
 }
 
-func (mock *MockEventRepository) Read(event models.Event) (models.Event, error) {
+func (mock *MockEventRepository) ReadEvent(event models.Event) (models.Event, error) {
 	return mockReadEvent(event)
 }
 
-func (mock *MockEventRepository) Update(event models.Event) error {
+func (mock *MockEventRepository) UpdateEvent(event models.Event) error {
 	return mockUpdateEvent(event)
 }
 
@@ -49,74 +49,50 @@ func TestEventService(t *testing.T) {
 	initEventServiceTest()
 
 	t.Run(
-		"Create event returns correctly",
+		"CreateEvent event returns correctly",
 		func(t *testing.T) {
 			mockCreateEvent = func(event models.Event) error {
 				return nil
 			}
 
-			err := eventService.Create(dummyEvent)
+			err := eventService.CreateEvent(dummyEvent)
 			assert.Nil(t, err)
 		},
 	)
 
 	t.Run(
-		"Create event throws an error",
+		"CreateEvent event throws an error",
 		func(t *testing.T) {
 			mockCreateEvent = func(event models.Event) error {
 				return pgx.ErrNoRows
 			}
 
-			err := eventService.Create(dummyEvent)
+			err := eventService.CreateEvent(dummyEvent)
 			assert.Error(t, err)
 		},
 	)
 
 	t.Run(
-		"Read event returns correctly",
+		"ReadEvent event returns correctly",
 		func(t *testing.T) {
 			mockReadEvent = func(event models.Event) (models.Event, error) {
 				return event, nil
 			}
 
-			result, err := eventService.Read(dummyEvent)
+			result, err := eventService.ReadEvent(dummyEvent)
 			assert.Nil(t, err)
 			assert.Equal(t, result, dummyEvent)
 		},
 	)
 
 	t.Run(
-		"Read event returns an error",
+		"ReadEvent event returns an error",
 		func(t *testing.T) {
 			mockReadEvent = func(event models.Event) (models.Event, error) {
 				return event, pgx.ErrNoRows
 			}
 
-			_, err := eventService.Read(dummyEvent)
-			assert.Error(t, err)
-		},
-	)
-
-	t.Run(
-		"Update event returns successfully",
-		func(t *testing.T) {
-			mockUpdateEvent = func(event models.Event) error {
-				return nil
-			}
-
-			err := eventService.Update(dummyEvent)
-			assert.Nil(t, err)
-		},
-	)
-
-	t.Run(
-		"Update event returns an error",
-		func(t *testing.T) {
-			mockUpdateEvent = func(event models.Event) error {
-				return pgx.ErrNoRows
-			}
-
-			err := eventService.Update(dummyEvent)
+			_, err := eventService.ReadEvent(dummyEvent)
 			assert.Error(t, err)
 		},
 	)

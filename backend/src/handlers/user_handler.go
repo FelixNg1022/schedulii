@@ -6,14 +6,18 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"schedulii/src/models"
-	"schedulii/src/services"
 )
 
 type UserHandler struct {
-	us services.UserService
+	us UserServicer
 }
 
-func NewUserHandler(us services.UserService) UserHandler {
+type UserServicer interface {
+	CreateUser(user models.User) error
+	ReadUser(user models.User) (models.User, error)
+}
+
+func NewUserHandler(us UserServicer) UserHandler {
 	return UserHandler{
 		us: us,
 	}

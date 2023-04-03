@@ -7,11 +7,12 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"schedulii/src/db"
-	"schedulii/src/models"
 	"testing"
 	"time"
-
+	
+	"schedulii/src/db"
+	"schedulii/src/models"
+	
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"
 )
@@ -85,7 +86,7 @@ func TestEventRepository(t *testing.T) {
 	initEventTests()
 
 	t.Run(
-		"Create event returns correctly",
+		"CreateEvent event returns correctly",
 		func(t *testing.T) {
 			beforeEachEventTest()
 
@@ -96,7 +97,7 @@ func TestEventRepository(t *testing.T) {
 			assert.Equal(t, 0, rowCount)
 
 			for i, data := range testEventData {
-				err = eventRepository.Create(data)
+				err = eventRepository.CreateEvent(data)
 				if err != nil {
 					log.Fatalf("Error: %s", err)
 					t.Fail()
@@ -111,18 +112,18 @@ func TestEventRepository(t *testing.T) {
 	)
 
 	t.Run(
-		"Read event returns correctly",
+		"ReadEvent event returns correctly",
 		func(t *testing.T) {
 			beforeEachEventTest()
 
 			for _, data := range testEventData {
-				err := eventRepository.Create(data)
+				err := eventRepository.CreateEvent(data)
 				if err != nil {
 					log.Fatalf("Error: %s", err)
 					t.Fail()
 				}
 
-				event, readErr := eventRepository.Read(data)
+				event, readErr := eventRepository.ReadEvent(data)
 				if readErr != nil {
 					t.Fail()
 				}
@@ -134,12 +135,12 @@ func TestEventRepository(t *testing.T) {
 	)
 
 	t.Run(
-		"Update event returns correctly",
+		"UpdateEvent event returns correctly",
 		func(t *testing.T) {
 			beforeEachEventTest()
 
 			for _, data := range testEventData {
-				err := eventRepository.Create(data)
+				err := eventRepository.CreateEvent(data)
 				if err != nil {
 					log.Fatalf("Error: %s", err)
 					t.Fail()
@@ -148,13 +149,13 @@ func TestEventRepository(t *testing.T) {
 				updatedData := data
 				updatedData.EventName = "NewName"
 
-				err = eventRepository.Update(updatedData)
+				err = eventRepository.UpdateEvent(updatedData)
 				if err != nil {
 					log.Fatalf("Error: %s", err)
 					t.Fail()
 				}
 
-				event, readErr := eventRepository.Read(updatedData)
+				event, readErr := eventRepository.ReadEvent(updatedData)
 				if readErr != nil {
 					t.Fail()
 				}

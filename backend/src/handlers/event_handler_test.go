@@ -28,16 +28,12 @@ type MockEventService struct{}
 
 var mockCreateEvent func(event models.Event) error
 var mockReadEvent func(event models.Event) (models.Event, error)
-var mockUpdateEvent func(event models.Event) error
 
-func (mock *MockEventService) Create(event models.Event) error {
+func (mock *MockEventService) CreateEvent(event models.Event) error {
 	return mockCreateEvent(event)
 }
-func (mock *MockEventService) Read(event models.Event) (models.Event, error) {
+func (mock *MockEventService) ReadEvent(event models.Event) (models.Event, error) {
 	return mockReadEvent(event)
-}
-func (mock *MockEventService) Update(event models.Event) error {
-	return mockUpdateEvent(event)
 }
 
 func initEventHandlerTest() {
@@ -66,7 +62,7 @@ func TestEventHandler(t *testing.T) {
 	initEventHandlerTest()
 
 	t.Run(
-		"Read new event returns ok response",
+		"ReadEvent new event returns ok response",
 		func(t *testing.T) {
 			mockReadEvent = func(event models.Event) (models.Event, error) {
 				return dummyEvent, nil
@@ -82,7 +78,7 @@ func TestEventHandler(t *testing.T) {
 	)
 
 	t.Run(
-		"Read new event returns bad request",
+		"ReadEvent new event returns bad request",
 		func(t *testing.T) {
 			req, _ := http.NewRequest("GET", "/readEvent?event=1235", nil)
 			responseRecorder = httptest.NewRecorder()
@@ -93,7 +89,7 @@ func TestEventHandler(t *testing.T) {
 	)
 
 	t.Run(
-		"Read new event returns error with reading database",
+		"ReadEvent new event returns error with reading database",
 		func(t *testing.T) {
 			mockReadEvent = func(event models.Event) (models.Event, error) {
 				return event, pgx.ErrNoRows
@@ -108,7 +104,7 @@ func TestEventHandler(t *testing.T) {
 	)
 
 	t.Run(
-		"Create new event, returns status ok",
+		"CreateEvent new event, returns status ok",
 		func(t *testing.T) {
 			mockCreateEvent = func(event models.Event) error {
 				return nil
@@ -128,7 +124,7 @@ func TestEventHandler(t *testing.T) {
 	)
 
 	t.Run(
-		"Create new event, malformed request",
+		"CreateEvent new event, malformed request",
 		func(t *testing.T) {
 			req, _ := http.NewRequest(
 				"POST",
@@ -143,7 +139,7 @@ func TestEventHandler(t *testing.T) {
 	)
 
 	t.Run(
-		"Create new event, cannot create new event",
+		"CreateEvent new event, cannot create new event",
 		func(t *testing.T) {
 			mockCreateEvent = func(event models.Event) error {
 				return pgx.ErrTxCommitRollback

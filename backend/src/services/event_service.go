@@ -5,35 +5,33 @@ import (
 )
 
 type EventService struct {
-	repository models.Repository[models.Event]
+	repository EventRepositor
 }
 
-func NewEventService(repository models.Repository[models.Event]) *EventService {
+type EventRepositor interface {
+	CreateEvent(event models.Event) error
+	ReadEvent(event models.Event) (models.Event, error)
+	UpdateEvent(event models.Event) error
+}
+
+func NewEventService(repository EventRepositor) *EventService {
 	return &EventService{
 		repository: repository,
 	}
 }
 
-func (es *EventService) Create(event models.Event) error {
-	err := es.repository.Create(event)
+func (es *EventService) CreateEvent(event models.Event) error {
+	err := es.repository.CreateEvent(event)
 	if err != nil {
 		return err
 	}
 	return nil
 }
 
-func (es *EventService) Read(event models.Event) (models.Event, error) {
-	event, err := es.repository.Read(event)
+func (es *EventService) ReadEvent(event models.Event) (models.Event, error) {
+	event, err := es.repository.ReadEvent(event)
 	if err != nil {
 		return event, err
 	}
 	return event, nil
-}
-
-func (es *EventService) Update(event models.Event) error {
-	err := es.repository.Update(event)
-	if err != nil {
-		return err
-	}
-	return nil
 }

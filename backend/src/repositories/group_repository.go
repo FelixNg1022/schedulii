@@ -18,7 +18,7 @@ func NewGroupRepository(db *pgxpool.Pool) *GroupRepository {
 	}
 }
 
-func (gr *GroupRepository) Create(group models.Group) error {
+func (gr *GroupRepository) CreateGroup(group models.Group) error {
 	query := `
 		INSERT INTO groups
 		VALUES ($1, $2, $3, $4, $5)
@@ -38,7 +38,7 @@ func (gr *GroupRepository) Create(group models.Group) error {
 	return nil
 }
 
-func (gr *GroupRepository) Read(group models.Group) (models.Group, error) {
+func (gr *GroupRepository) ReadGroup(group models.Group) (models.Group, error) {
 	query := `
 		SELECT * FROM groups 
 		WHERE group_id = ($1)
@@ -61,7 +61,7 @@ func (gr *GroupRepository) Read(group models.Group) (models.Group, error) {
 	return group, nil
 }
 
-func (gr *GroupRepository) Update(group models.Group) error {
+func (gr *GroupRepository) UpdateGroup(group models.Group) error {
 	query := `
 		UPDATE groups
 		SET group_name = ($2),

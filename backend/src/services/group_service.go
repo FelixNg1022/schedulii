@@ -5,17 +5,23 @@ import (
 )
 
 type GroupService struct {
-	repository models.Repository[models.Group]
+	repository GroupRepositor
 }
 
-func NewGroupService(repository models.Repository[models.Group]) GroupService {
-	return GroupService{
+type GroupRepositor interface {
+	CreateGroup(group models.Group) error
+	ReadGroup(group models.Group) (models.Group, error)
+	UpdateGroup(group models.Group) error
+}
+
+func NewGroupService(repository GroupRepositor) *GroupService {
+	return &GroupService{
 		repository: repository,
 	}
 }
 
 func (gs *GroupService) CreateGroup(group models.Group) error {
-	err := gs.repository.Create(group)
+	err := gs.repository.CreateGroup(group)
 	if err != nil {
 		return err
 	}
@@ -23,7 +29,7 @@ func (gs *GroupService) CreateGroup(group models.Group) error {
 }
 
 func (gs *GroupService) ReadGroup(group models.Group) (models.Group, error) {
-	result, err := gs.repository.Read(group)
+	result, err := gs.repository.ReadGroup(group)
 	if err != nil {
 		return group, err
 	}
@@ -31,7 +37,7 @@ func (gs *GroupService) ReadGroup(group models.Group) (models.Group, error) {
 }
 
 func (gs *GroupService) UpdateGroup(group models.Group) error {
-	err := gs.repository.Update(group)
+	err := gs.repository.UpdateGroup(group)
 	if err != nil {
 		return err
 	}

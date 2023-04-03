@@ -18,7 +18,7 @@ func NewEventRepository(db *pgxpool.Pool) *EventRepository {
 	}
 }
 
-func (er *EventRepository) Create(event models.Event) error {
+func (er *EventRepository) CreateEvent(event models.Event) error {
 	query := `
 		INSERT INTO events 
 		VALUES ($1, $2, $3, $4, $5)
@@ -38,7 +38,7 @@ func (er *EventRepository) Create(event models.Event) error {
 	return nil
 }
 
-func (er *EventRepository) Read(event models.Event) (models.Event, error) {
+func (er *EventRepository) ReadEvent(event models.Event) (models.Event, error) {
 	query := `
 		SELECT * FROM events 
 		WHERE event_id = ($1)
@@ -61,7 +61,7 @@ func (er *EventRepository) Read(event models.Event) (models.Event, error) {
 	return event, nil
 }
 
-func (er *EventRepository) Update(event models.Event) error {
+func (er *EventRepository) UpdateEvent(event models.Event) error {
 	query := `
 		UPDATE events
 		SET event_name = ($2),

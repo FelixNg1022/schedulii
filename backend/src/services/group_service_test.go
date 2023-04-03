@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-var groupService GroupService
+var groupService *GroupService
 var mockGroupRepositority MockGroupRepository
 var dummyGroup models.Group
 
@@ -19,15 +19,15 @@ var mockCreateGroup func(group models.Group) error
 var mockReadGroup func(group models.Group) (models.Group, error)
 var mockUpdateGroup func(group models.Group) error
 
-func (mock *MockGroupRepository) Create(group models.Group) error {
+func (mock *MockGroupRepository) CreateGroup(group models.Group) error {
 	return mockCreateGroup(group)
 }
 
-func (mock *MockGroupRepository) Read(group models.Group) (models.Group, error) {
+func (mock *MockGroupRepository) ReadGroup(group models.Group) (models.Group, error) {
 	return mockReadGroup(group)
 }
 
-func (mock *MockGroupRepository) Update(group models.Group) error {
+func (mock *MockGroupRepository) UpdateGroup(group models.Group) error {
 	return mockUpdateGroup(group)
 }
 
@@ -48,7 +48,7 @@ func TestGroupService(t *testing.T) {
 	initGroupServiceTest()
 
 	t.Run(
-		"Create group returns successfully",
+		"CreateEvent group returns successfully",
 		func(t *testing.T) {
 			mockCreateGroup = func(group models.Group) error {
 				return nil
@@ -60,7 +60,7 @@ func TestGroupService(t *testing.T) {
 	)
 
 	t.Run(
-		"Create group errors",
+		"CreateEvent group errors",
 		func(t *testing.T) {
 			mockCreateGroup = func(group models.Group) error {
 				return pgx.ErrNoRows
@@ -72,7 +72,7 @@ func TestGroupService(t *testing.T) {
 	)
 
 	t.Run(
-		"Read group returns successfully",
+		"ReadEvent group returns successfully",
 		func(t *testing.T) {
 			mockReadGroup = func(group models.Group) (models.Group, error) {
 				return group, nil
@@ -85,7 +85,7 @@ func TestGroupService(t *testing.T) {
 	)
 
 	t.Run(
-		"Read group errors",
+		"ReadEvent group errors",
 		func(t *testing.T) {
 			mockReadGroup = func(group models.Group) (models.Group, error) {
 				return group, pgx.ErrNoRows
@@ -97,7 +97,7 @@ func TestGroupService(t *testing.T) {
 	)
 
 	t.Run(
-		"Update group returns successfully",
+		"UpdateEvent group returns successfully",
 		func(t *testing.T) {
 			mockUpdateGroup = func(group models.Group) error {
 				return nil
@@ -109,7 +109,7 @@ func TestGroupService(t *testing.T) {
 	)
 
 	t.Run(
-		"Update group errors",
+		"UpdateEvent group errors",
 		func(t *testing.T) {
 			mockUpdateGroup = func(group models.Group) error {
 				return pgx.ErrNoRows

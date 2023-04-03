@@ -6,9 +6,10 @@ package repositories
 import (
 	"context"
 	"log"
+	"testing"
+
 	"schedulii/src/db"
 	"schedulii/src/models"
-	"testing"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"
@@ -54,7 +55,7 @@ func TestUserRepository(t *testing.T) {
 	initUserTest()
 
 	t.Run(
-		"Create user returns correctly",
+		"CreateEvent user returns correctly",
 		func(t *testing.T) {
 			var rowCount int
 			var err error
@@ -63,7 +64,7 @@ func TestUserRepository(t *testing.T) {
 			assert.Equal(t, 0, rowCount)
 
 			for i, data := range userTestData {
-				err = userRepository.Create(data)
+				err = userRepository.CreateUser(data)
 				if err != nil {
 					log.Fatalf("Error: %s", err)
 					t.Fail()
@@ -78,16 +79,16 @@ func TestUserRepository(t *testing.T) {
 	)
 
 	t.Run(
-		"Read user returns correctly",
+		"ReadEvent user returns correctly",
 		func(t *testing.T) {
 			for _, data := range userTestData {
-				err := userRepository.Create(data)
+				err := userRepository.CreateUser(data)
 				if err != nil {
 					log.Fatalf("Error: %s", err)
 					t.Fail()
 				}
 
-				user, readErr := userRepository.Read(data)
+				user, readErr := userRepository.ReadUser(data)
 				if readErr != nil {
 					t.Fail()
 				}

@@ -6,14 +6,17 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"schedulii/src/models"
-	"schedulii/src/services"
 )
 
 type GroupHandler struct {
-	gs services.GroupService
+	gs GroupServicer
 }
 
-func NewGroupHandler(gs services.GroupService) GroupHandler {
+type GroupServicer interface {
+	ReadGroup(group models.Group) (models.Group, error)
+}
+
+func NewGroupHandler(gs GroupServicer) GroupHandler {
 	return GroupHandler{
 		gs: gs,
 	}
