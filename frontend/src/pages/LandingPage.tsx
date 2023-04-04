@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import "../App.css";
 import Navbar from "../components/Navbar";
+import config from "../config";
 import { useAuth } from "../context/AuthContext";
 import type AppContextDataType from "../context/AuthContextDataType";
 
@@ -13,13 +14,10 @@ const LandingPage = (): ReactElement => {
 
     useEffect(() => {
         const validateToken = async (token: string): Promise<void> => {
-            const response = await fetch(
-                "http://localhost:8080/login/validate",
-                {
-                    method: "POST",
-                    headers: { Authorization: `Bearer ${token}` }
-                }
-            );
+            const response = await fetch(`${config.url}/login/validate`, {
+                method: "POST",
+                headers: { Authorization: `Bearer ${token}` }
+            });
 
             if (response.status === 200) {
                 navigate("/home");
@@ -45,8 +43,6 @@ const LandingPage = (): ReactElement => {
                     Login with Google
                 </button>
             </div>
-
-            <p>Token: {appContext?.token}</p>
 
             <div className="footer" />
         </div>

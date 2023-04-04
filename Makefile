@@ -34,10 +34,12 @@ clean:
 
 # --- CONTINUOUS INTEGRATION ---
 
+ci: ci_frontend ci_backend
+
 ci_frontend: lint_frontend test_unit_frontend
 
 # Requires ENV=test when calling make
-ci_backend: lint_backend test_integration
+ci_backend: lint_backend test_unit_backend test_integration
 
 # --- STATIC CODE ANALYSIS ---
 
