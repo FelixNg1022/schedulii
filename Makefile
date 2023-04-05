@@ -1,7 +1,5 @@
 # ENV can be empty or 'test'
-ENV=prod
 -include .env
--include .env.$(ENV)
 export
 
 BINARY_NAME=../bin/schedulii
@@ -82,16 +80,11 @@ test_integration_backend:
 	go test -v -tags=integration ./... && \
 	cd ..
 
-test_integration: test_only	test_integration_setup test_integration_backend test_integration_teardown
+test_integration: test_integration_setup test_integration_backend test_integration_teardown
 
-test_integration_setup: test_only
+test_integration_setup:
 	docker compose up -d
 
-test_integration_teardown: test_only
+test_integration_teardown:
 	docker compose down --volumes --remove-orphans
 
-# When running make commands for testing, set flag to ENV=test
-test_only:
-ifneq ($(ENV),test)
-	$(error ENV must be test)
-endif

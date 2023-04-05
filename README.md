@@ -17,9 +17,12 @@ We are planning to frequently update the live application with every merge by us
 ## Running locally
 To run a local copy of the server, you will need access to database and oauth credentials that need to be loaded into your environment. If you are interested in collaborating, message the current collaborators for the secrets and place them in a .env file at the root of the project. We have a Makefile that automatically loads the environment variables into the local environment before running the server.
 
-## Setting up a local database for testing
-1. `docker pull postgres`
-2. `docker run --name postgres -e POSTGRES_PASSWORD=<password> -d -p 5432:5432 postgres`
-3. `psql`
-4. Copy and paste the `.psql` contents from the assets folder to load data into postgres
-5. Update env variable reference to database to `postgresql://postgres:<password>@localhost:5432/postgres`
+## Running the application
+To start building, running, or testing the app, refer to our Makefile which has all the entry points to app operations. 
+
+`make build_and_run`: build both frontend and backend, then run schedulii on localhost:8080.
+
+`make ci`: run linters and static analysis tools on both the front and backend code.
+
+`make test_integration`: run integration test. 
+NOTE: You will require docker and the docker daemon to be running to properly run integration tests. We start up a local container for our database and test against it.
