@@ -75,7 +75,7 @@ test_unit_backend:
 	go test -v ./... && \
 	cd ..
 
-test_integration_backend:
+test_integration_backend: test_only
 	cd ${BACKEND_DIR} && \
 	go test -v -tags=integration ./... && \
 	cd ..
@@ -88,3 +88,16 @@ test_integration_setup:
 test_integration_teardown:
 	docker compose down --volumes --remove-orphans
 
+# When running make commands for testing, set flag to ENV=test
+test_only:
+# A .env.test file mut exist with configs for testing
+ifeq (,$(wildcard .env.test))
+	$(error .env.test file must exist)
+endif
+# Check that ENV=test when running makefile
+ifneq ($(ENV),test)
+	if [] then;
+
+	;
+	$(error ENV must be test)
+endif
