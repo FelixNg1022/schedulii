@@ -36,7 +36,8 @@ func initUserServiceTest() {
 	userService = NewUserService(&mockUserRepository)
 
 	dummyUser = models.User{
-		Username: "User",
+		UserId:    1234,
+		UserEmail: "User@gmail.com",
 	}
 }
 
@@ -44,7 +45,7 @@ func TestUserService(t *testing.T) {
 	initUserServiceTest()
 
 	t.Run(
-		"CreateEvent user returns correctly",
+		"CreateUser user returns correctly",
 		func(t *testing.T) {
 			mockCreateUser = func(user models.User) error {
 				return nil
@@ -56,7 +57,7 @@ func TestUserService(t *testing.T) {
 	)
 
 	t.Run(
-		"CreateEvent user throws an error",
+		"CreateUser user throws an error",
 		func(t *testing.T) {
 			mockCreateUser = func(user models.User) error {
 				return pgx.ErrNoRows
@@ -68,7 +69,7 @@ func TestUserService(t *testing.T) {
 	)
 
 	t.Run(
-		"ReadEvent user returns correctly",
+		"ReadUser user returns correctly",
 		func(t *testing.T) {
 			mockReadUser = func(user models.User) (models.User, error) {
 				return user, nil
@@ -81,7 +82,7 @@ func TestUserService(t *testing.T) {
 	)
 
 	t.Run(
-		"ReadEvent user returns an error",
+		"ReadUser user returns an error",
 		func(t *testing.T) {
 			mockReadUser = func(user models.User) (models.User, error) {
 				return user, pgx.ErrNoRows

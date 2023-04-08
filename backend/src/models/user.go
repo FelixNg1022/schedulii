@@ -1,5 +1,6 @@
 package models
 
 type User struct {
-	Username string `json:"username" form:"username" binding:"required"`
+	UserId    int    `json:"userId" form:"userId" binding:"required"`
+	UserEmail string `json:"userEmail" form:"userEmail" binding:"required"`
 }

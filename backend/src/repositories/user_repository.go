@@ -21,12 +21,13 @@ func NewUserRepository(db *pgxpool.Pool) *UserRepository {
 func (ur *UserRepository) CreateUser(user models.User) error {
 	query := `
 		INSERT INTO users 
-		VALUES ($1)
+		VALUES ($1, $2)
 	`
 	_, err := ur.db.Exec(
 		context.Background(),
 		query,
-		user.Username,
+		user.UserId,
+		user.UserEmail,
 	)
 	if err != nil {
 		return err
@@ -37,15 +38,16 @@ func (ur *UserRepository) CreateUser(user models.User) error {
 func (ur *UserRepository) ReadUser(user models.User) (models.User, error) {
 	query := `
 		SELECT * FROM users 
-		WHERE user_email = ($1)
+		WHERE user_id = ($1)
 	`
 	result := ur.db.QueryRow(
 		context.Background(),
 		query,
-		user.Username,
+		user.UserId,
 	)
 	err := result.Scan(
-		&user.Username,
+		&user.UserId,
+		&user.UserEmail,
 	)
 	if err != nil {
 		return user, err

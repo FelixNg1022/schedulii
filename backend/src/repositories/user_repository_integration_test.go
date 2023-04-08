@@ -36,10 +36,12 @@ func initUserTest() {
 
 	userTestData = []models.User{
 		{
-			Username: "User@gmail.com",
+			UserId:    1234,
+			UserEmail: "User@gmail.com",
 		},
 		{
-			Username: "User2@gmail.com",
+			UserId:    2345,
+			UserEmail: "User2@gmail.com",
 		},
 	}
 }
@@ -55,7 +57,7 @@ func TestUserRepository(t *testing.T) {
 	initUserTest()
 
 	t.Run(
-		"CreateEvent user returns correctly",
+		"CreateUser user returns correctly",
 		func(t *testing.T) {
 			var rowCount int
 			var err error
@@ -79,7 +81,7 @@ func TestUserRepository(t *testing.T) {
 	)
 
 	t.Run(
-		"ReadEvent user returns correctly",
+		"ReadUser user returns correctly",
 		func(t *testing.T) {
 			for _, data := range userTestData {
 				err := userRepository.CreateUser(data)

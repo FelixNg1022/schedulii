@@ -1,5 +1,6 @@
 # ENV can be empty or 'test'
 -include .env
+-include .env.$(ENV)
 export
 
 BINARY_NAME=../bin/schedulii
@@ -96,8 +97,5 @@ ifeq (,$(wildcard .env.test))
 endif
 # Check that ENV=test when running makefile
 ifneq ($(ENV),test)
-	if [] then;
-
-	;
 	$(error ENV must be test)
 endif

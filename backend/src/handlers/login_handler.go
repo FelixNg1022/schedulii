@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"net/http"
+	"strconv"
 
 	"schedulii/src/models"
 	"schedulii/src/utils"
@@ -18,7 +19,7 @@ func Login(c *gin.Context) {
 		return
 	}
 
-	token, err := utils.GenerateUserJWT(user.Username)
+	token, err := utils.GenerateUserJWT(strconv.Itoa(user.UserId))
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 	}
