@@ -31,6 +31,7 @@ func ReadGoogleAPICredentials() *oauth2.Config {
 }
 
 func OauthTokenFromSession(s sessions.Session) (*oauth2.Token, bool) {
+	// we save the JWT into a session LOL
 	tok, ok := s.Get("token").(oauth2.Token)
 	if !ok {
 		return nil, false

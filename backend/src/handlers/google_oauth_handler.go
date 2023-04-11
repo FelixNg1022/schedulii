@@ -40,6 +40,7 @@ func (goh *GoogleOauthHandler) HandleCallback(c *gin.Context) {
 	if err != nil {
 		log.Fatalf("Unable to retrieve token from web.")
 	}
+	// TODO: tok is the token, here we just need to save it into the session
 
 	utils.SaveOauthTokenToSession(session, tok)
 
