@@ -1,12 +1,13 @@
 import type { ReactElement } from "react";
 import GroupForm from "../components/GroupForm";
-import Navbar from "../components/Navbar";
+import Layout from "./Layout";
 
 const CreateGroupPage = (): ReactElement => (
-    <div>
-        <Navbar />
-        <GroupForm />
-    </div>
+    <>
+        <Layout>
+            <GroupForm />
+        </Layout>
+    </>
 );
 
 export default CreateGroupPage;

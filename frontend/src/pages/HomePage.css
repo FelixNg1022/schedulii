@@ -6,11 +6,9 @@
 
 #left {
     flex: 1;
-    padding-top: 7%;
     padding-left: 50px;
 }
 
 #right {
     flex: 1;
-    padding-top: 7%;
 }

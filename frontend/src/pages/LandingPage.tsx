@@ -2,10 +2,10 @@ import type { ReactElement } from "react";
 import { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import "../App.css";
-import Navbar from "../components/Navbar";
 import config from "../config";
 import { useAuth } from "../context/AuthContext";
 import type AppContextDataType from "../context/AuthContextDataType";
+import Layout from "./Layout";
 
 const LandingPage = (): ReactElement => {
     const appContext: AppContextDataType | null = useAuth();
@@ -34,18 +34,21 @@ const LandingPage = (): ReactElement => {
     }, []);
 
     return (
-        <div className="wrapper">
-            <div className="header" />
-            <div className="title">
-                <span>Schedulii</span>
-                <Navbar />
-                <button className="loginButton" onClick={appContext?.onLogin}>
-                    Login with Google
-                </button>
+        <Layout>
+            <div className="wrapper">
+                <div className="header" />
+                <div className="title">
+                    <span>Schedulii</span>
+                    <button
+                        className="loginButton"
+                        onClick={appContext?.onLogin}
+                    >
+                        Login with Google
+                    </button>
+                </div>
+                <div className="footer" />
             </div>
-
-            <div className="footer" />
-        </div>
+        </Layout>
     );
 };
 
