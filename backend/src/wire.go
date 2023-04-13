@@ -1,3 +1,4 @@
+// go:build wireinject
 //go:build wireinject
 // +build wireinject
 
@@ -16,6 +17,7 @@ import (
 
 var AppSet = wire.NewSet(
 	db.NewDatabaseConnection,
+	db.NewRedisConnection,
 	gin.Default,
 
 	repositories.NewEventRepository,

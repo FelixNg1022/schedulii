@@ -45,6 +45,7 @@ func (goh *GoogleOauthHandler) HandleCallback(c *gin.Context) {
 	utils.SaveOauthTokenToSession(session, tok)
 
 	user := google_srv.GetGoogleUserData(tok)
+	// TODO: instead of generating a jwt, modify the session
 	jwtToken, err := utils.GenerateUserJWT(user.Email)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})

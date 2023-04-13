@@ -9,12 +9,14 @@ import (
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-contrib/sessions/cookie"
 	"github.com/gin-gonic/gin"
+	"github.com/go-redis/redis"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"golang.org/x/oauth2"
 )
 
 type ScheduliiApp struct {
 	db          *pgxpool.Pool
+	rdb         *redis.Client
 	ginEngine   *gin.Engine
 	router      routes.Router
 	oauthRouter routes.OauthRouter
@@ -22,12 +24,14 @@ type ScheduliiApp struct {
 
 func NewScheduliiApp(
 	db *pgxpool.Pool,
+	rdb *redis.Client,
 	ginEngine *gin.Engine,
 	router routes.Router,
 	oauthRouter routes.OauthRouter,
 ) ScheduliiApp {
 	app := ScheduliiApp{
 		db:          db,
+		rdb:         rdb,
 		ginEngine:   ginEngine,
 		router:      router,
 		oauthRouter: oauthRouter,
