@@ -58,4 +58,5 @@ func (sa *ScheduliiApp) Run() error {
 
 func (sa *ScheduliiApp) Teardown() {
 	sa.db.Close()
+	// close redis?
 }
