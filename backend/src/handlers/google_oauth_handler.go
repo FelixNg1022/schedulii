@@ -4,15 +4,17 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
 	"golang.org/x/oauth2"
 
+	"schedulii/src/services"
 	"schedulii/src/services/google_srv"
 	"schedulii/src/utils"
 )
 
 type GoogleOauthHandler struct{}
+
+var sessionService *services.SessionService
 
 func NewGoogleOauthHandler() GoogleOauthHandler {
 	return GoogleOauthHandler{}
@@ -26,7 +28,7 @@ func (goh *GoogleOauthHandler) HandleLogin(c *gin.Context) {
 }
 
 func (goh *GoogleOauthHandler) HandleCallback(c *gin.Context) {
-	session := sessions.Default(c)
+	// session := sessions.Default(c)
 	status := c.Writer.Status()
 	if status != http.StatusOK {
 		log.Fatalf("Error on OAUTH redirect.")
@@ -40,15 +42,16 @@ func (goh *GoogleOauthHandler) HandleCallback(c *gin.Context) {
 	if err != nil {
 		log.Fatalf("Unable to retrieve token from web.")
 	}
-	// TODO: tok is the token, here we just need to save it into the session
-
-	utils.SaveOauthTokenToSession(session, tok)
-
 	user := google_srv.GetGoogleUserData(tok)
-	// TODO: instead of generating a jwt, modify the session
-	jwtToken, err := utils.GenerateUserJWT(user.Email)
+	uuid, err := sessionService.CreateSession(tok, user.Email);
 	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error creating session": err.Error()})
 	}
-	c.Redirect(http.StatusSeeOther, "/?token="+jwtToken)
+	// utils.SaveOauthTokenToSession(session, tok)
+
+	// jwtToken, err := utils.GenerateUserJWT(user.Email)
+	// if err != nil {
+	// 	c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+	// }
+	c.Redirect(http.StatusSeeOther, "/?token="+uuid)
 }

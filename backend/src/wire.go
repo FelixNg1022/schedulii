@@ -37,6 +37,9 @@ var AppSet = wire.NewSet(
 	wire.Bind(new(handlers.UserServicer), new(*services.UserService)),
 	handlers.NewUserHandler,
 
+	repositories.NewSessionRepository,
+	wire.Bind(new(services.SessionRepositor), new(*repositories.SessionRepository)),
+
 	handlers.NewGoogleOauthHandler,
 
 	routes.NewRouter,
