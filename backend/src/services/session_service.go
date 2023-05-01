@@ -15,7 +15,7 @@ type SessionRepositor interface {
 	DeleteSession(sessionId string) error
 	ValidateSession(sessionId string) (bool, error)
 	GetSession(sessionId string) (models.Session, error)
-	GetOauthToken(sessionId string) (oauth2.Token, error)
+	GetOauthToken(sessionId string) (*oauth2.Token, error)
 }
 
 func NewSessionService(repository SessionRepositor) *SessionService {
@@ -56,7 +56,7 @@ func (ss *SessionService) GetSession(sessionId string) (models.Session, error) {
 	return session, nil
 }
 
-func (ss *SessionService) GetOauthToken(sessionId string) (oauth2.Token, error) {
+func (ss *SessionService) GetOauthToken(sessionId string) (*oauth2.Token, error) {
 	token, err := ss.repository.GetOauthToken(sessionId)
 	if err != nil {
 		return token, err

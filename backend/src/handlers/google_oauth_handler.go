@@ -7,17 +7,23 @@ import (
 	"github.com/gin-gonic/gin"
 	"golang.org/x/oauth2"
 
-	"schedulii/src/services"
-	"schedulii/src/services/google_srv"
+	"schedulii/src/models"
 	"schedulii/src/utils"
 )
 
-type GoogleOauthHandler struct{}
+type GoogleOauthHandler struct {
+	ss SessionServicer
+}
 
-var sessionService *services.SessionService
+type SessionServicer interface {
+	CreateSession(token *oauth2.Token, email string) (string, error)
+	GetSession(sessionId string) (models.Session, error)
+}
 
-func NewGoogleOauthHandler() GoogleOauthHandler {
-	return GoogleOauthHandler{}
+func NewGoogleOauthHandler(ss SessionServicer) GoogleOauthHandler {
+	return GoogleOauthHandler{
+		ss: ss,
+	}
 }
 
 func (goh *GoogleOauthHandler) HandleLogin(c *gin.Context) {
@@ -42,16 +48,15 @@ func (goh *GoogleOauthHandler) HandleCallback(c *gin.Context) {
 	if err != nil {
 		log.Fatalf("Unable to retrieve token from web.")
 	}
-	user := google_srv.GetGoogleUserData(tok)
-	uuid, err := sessionService.CreateSession(tok, user.Email);
+
+	// user := google_srv.GetGoogleUserData(tok)
+	// if (user != nil) {
+	// 	c.JSON(http.StatusBadRequest, gin.H{"error retrieving user data": err.Error()})
+	// }
+	uuid, err := goh.ss.CreateSession(tok, "userEmail")
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error creating session": err.Error()})
 	}
-	// utils.SaveOauthTokenToSession(session, tok)
 
-	// jwtToken, err := utils.GenerateUserJWT(user.Email)
-	// if err != nil {
-	// 	c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-	// }
 	c.Redirect(http.StatusSeeOther, "/?token="+uuid)
 }

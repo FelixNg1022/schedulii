@@ -39,14 +39,14 @@ func (ss *SessionRepository) DeleteSession(sessionId string) error {
 	return ss.rdb.Del(sessionId).Err()
 }
 
-func (ss *SessionRepository) ValidateSession(sessionId string) bool {
+func (ss *SessionRepository) ValidateSession(sessionId string) (bool, error) {
 	_, err := ss.rdb.Get(sessionId).Result()
 	if err == redis.Nil {
-		return false
+		return false, err
 	} else if err != nil {
 		panic(err)
 	} else {
-		return true
+		return true, nil
 	}
 }
 

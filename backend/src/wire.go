@@ -1,4 +1,5 @@
 // go:build wireinject
+//go:build wireinject
 // +build wireinject
 
 package main
@@ -39,7 +40,8 @@ var AppSet = wire.NewSet(
 
 	repositories.NewSessionRepository,
 	wire.Bind(new(services.SessionRepositor), new(*repositories.SessionRepository)),
-
+	services.NewSessionService,
+	wire.Bind(new(handlers.SessionServicer), new(*services.SessionService)),
 	handlers.NewGoogleOauthHandler,
 
 	routes.NewRouter,
