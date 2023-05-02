@@ -20,6 +20,7 @@ type ScheduliiApp struct {
 	ginEngine   *gin.Engine
 	router      routes.Router
 	oauthRouter routes.OauthRouter
+	googleRouter routes.GoogleRouter
 }
 
 func NewScheduliiApp(
@@ -28,6 +29,7 @@ func NewScheduliiApp(
 	ginEngine *gin.Engine,
 	router routes.Router,
 	oauthRouter routes.OauthRouter,
+	googleRouter routes.GoogleRouter,
 ) ScheduliiApp {
 	app := ScheduliiApp{
 		db:          db,
@@ -35,6 +37,7 @@ func NewScheduliiApp(
 		ginEngine:   ginEngine,
 		router:      router,
 		oauthRouter: oauthRouter,
+		googleRouter: googleRouter,
 	}
 	app.setup()
 	return app
@@ -50,6 +53,8 @@ func (sa *ScheduliiApp) setup() {
 
 	sa.router.SetupRoutes()
 	sa.oauthRouter.SetupOauthRoutes()
+
+	sa.googleRouter.SetupGoogleRoutes()
 }
 
 func (sa *ScheduliiApp) Run() error {
