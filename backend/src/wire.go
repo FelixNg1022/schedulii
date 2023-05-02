@@ -12,6 +12,8 @@ import (
 	"schedulii/src/repositories"
 	"schedulii/src/routes"
 	"schedulii/src/services"
+
+	"schedulii/src/handlers/google"
 )
 
 var AppSet = wire.NewSet(
@@ -40,6 +42,11 @@ var AppSet = wire.NewSet(
 
 	routes.NewRouter,
 	routes.NewOauthRouter,
+
+	google.NewGoogleCalendarHandler,
+	google.NewGoogleEventHandler,
+	routes.NewGoogleRouter,
+
 	NewScheduliiApp,
 )
 

@@ -11,6 +11,7 @@ import (
 	"github.com/google/wire"
 	"schedulii/src/db"
 	"schedulii/src/handlers"
+	"schedulii/src/handlers/google"
 	"schedulii/src/repositories"
 	"schedulii/src/routes"
 	"schedulii/src/services"
@@ -36,10 +37,12 @@ func InitializeApp() (ScheduliiApp, error) {
 	router := routes.NewRouter(engine, userHandler, eventHandler, groupHandler)
 	googleOauthHandler := handlers.NewGoogleOauthHandler()
 	oauthRouter := routes.NewOauthRouter(engine, googleOauthHandler)
-	scheduliiApp := NewScheduliiApp(pool, engine, router, oauthRouter)
+	googleEventHandler := google.NewGoogleEventHandler()
+	googleRouter := routes.NewGoogleRouter(engine, googleEventHandler)
+	scheduliiApp := NewScheduliiApp(pool, engine, router, oauthRouter, googleRouter)
 	return scheduliiApp, nil
 }
 
 // wire.go:
 
-var AppSet = wire.NewSet(db.NewDatabaseConnection, gin.Default, repositories.NewEventRepository, wire.Bind(new(services.EventRepositor), new(*repositories.EventRepository)), services.NewEventService, wire.Bind(new(handlers.EventServicer), new(*services.EventService)), handlers.NewEventHandler, repositories.NewGroupRepository, wire.Bind(new(services.GroupRepositor), new(*repositories.GroupRepository)), services.NewGroupService, wire.Bind(new(handlers.GroupServicer), new(*services.GroupService)), handlers.NewGroupHandler, repositories.NewUserRepository, wire.Bind(new(services.UserRepositor), new(*repositories.UserRepository)), services.NewUserService, wire.Bind(new(handlers.UserServicer), new(*services.UserService)), handlers.NewUserHandler, handlers.NewGoogleOauthHandler, routes.NewRouter, routes.NewOauthRouter, NewScheduliiApp)
+var AppSet = wire.NewSet(db.NewDatabaseConnection, gin.Default, repositories.NewEventRepository, wire.Bind(new(services.EventRepositor), new(*repositories.EventRepository)), services.NewEventService, wire.Bind(new(handlers.EventServicer), new(*services.EventService)), handlers.NewEventHandler, repositories.NewGroupRepository, wire.Bind(new(services.GroupRepositor), new(*repositories.GroupRepository)), services.NewGroupService, wire.Bind(new(handlers.GroupServicer), new(*services.GroupService)), handlers.NewGroupHandler, repositories.NewUserRepository, wire.Bind(new(services.UserRepositor), new(*repositories.UserRepository)), services.NewUserService, wire.Bind(new(handlers.UserServicer), new(*services.UserService)), handlers.NewUserHandler, handlers.NewGoogleOauthHandler, routes.NewRouter, routes.NewOauthRouter, google.NewGoogleCalendarHandler, google.NewGoogleEventHandler, routes.NewGoogleRouter, NewScheduliiApp)
