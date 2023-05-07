@@ -8,5 +8,4 @@ type Session struct {
 	SessionId  string
 	OauthToken *oauth2.Token
 	UserId     string
-	Expiry     int
 }

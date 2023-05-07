@@ -8,6 +8,7 @@ import (
 	"golang.org/x/oauth2"
 
 	"schedulii/src/models"
+	"schedulii/src/services/google_srv"
 	"schedulii/src/utils"
 )
 
@@ -34,7 +35,6 @@ func (goh *GoogleOauthHandler) HandleLogin(c *gin.Context) {
 }
 
 func (goh *GoogleOauthHandler) HandleCallback(c *gin.Context) {
-	// session := sessions.Default(c)
 	status := c.Writer.Status()
 	if status != http.StatusOK {
 		log.Fatalf("Error on OAUTH redirect.")
@@ -49,11 +49,12 @@ func (goh *GoogleOauthHandler) HandleCallback(c *gin.Context) {
 		log.Fatalf("Unable to retrieve token from web.")
 	}
 
-	// user := google_srv.GetGoogleUserData(tok)
-	// if (user != nil) {
-	// 	c.JSON(http.StatusBadRequest, gin.H{"error retrieving user data": err.Error()})
-	// }
-	uuid, err := goh.ss.CreateSession(tok, "userEmail")
+	user := google_srv.GetGoogleUserData(tok)
+	if user == nil || user.Email == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error retrieving user data": "nil user or email"})
+	}
+
+	uuid, err := goh.ss.CreateSession(tok, user.Email)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error creating session": err.Error()})
 	}

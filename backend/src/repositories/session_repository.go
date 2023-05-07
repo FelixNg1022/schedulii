@@ -2,7 +2,9 @@ package repositories
 
 import (
 	"encoding/json"
+	"log"
 	"schedulii/src/models"
+	"time"
 
 	"github.com/go-redis/redis"
 	uuid "github.com/satori/go.uuid"
@@ -20,19 +22,18 @@ func NewSessionRepository(rdb *redis.Client) *SessionRepository {
 }
 
 func (ss *SessionRepository) CreateSession(token *oauth2.Token, email string) (string, error) {
+	log.Println("EMAIL:" + email)
 	session := models.Session {
 		SessionId: uuid.NewV4().String(),
 		OauthToken: token,
 		UserId: email,
-		Expiry: 3600,
 	}
 
 	json, err := json.Marshal(session)
 	if err != nil {
 		return "", err
 	}
-	// TODO: potentially set expiry here instead of in struct
-	return session.SessionId, ss.rdb.Set(session.SessionId, json, 0).Err()
+	return session.SessionId, ss.rdb.Set(session.SessionId, json, time.Hour).Err()
 }
 
 func (ss *SessionRepository) DeleteSession(sessionId string) error {

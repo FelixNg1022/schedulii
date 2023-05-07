@@ -31,7 +31,8 @@ func ReadGoogleAPICredentials() *oauth2.Config {
 }
 
 func OauthTokenFromSession(s sessions.Session) (*oauth2.Token, bool) {
-	// TODO: refactor this so that we access the session's oauth token directly
+	// TODO: replace this function's usages with
+	// session_repository.go's GetOauthToken function
 	tok, ok := s.Get("token").(oauth2.Token)
 	if !ok {
 		return nil, false
@@ -41,6 +42,8 @@ func OauthTokenFromSession(s sessions.Session) (*oauth2.Token, bool) {
 }
 
 func SaveOauthTokenToSession(s sessions.Session, token *oauth2.Token) {
+	// TODO: remove this function
+	// - session_repository.go CreateSession already saves the token
 	s.Set("token", *token)
 	err := s.Save()
 	if err != nil {
@@ -49,6 +52,7 @@ func SaveOauthTokenToSession(s sessions.Session, token *oauth2.Token) {
 }
 
 func GetGoogleClient(c *gin.Context) (*http.Client, bool) {
+	// TODO: replace lines 58-62 with a call to session_repository.go's GetOauthToken
 	config := ReadGoogleAPICredentials()
 	session := sessions.Default(c)
 	tok, valid := OauthTokenFromSession(session)
@@ -58,3 +62,11 @@ func GetGoogleClient(c *gin.Context) (*http.Client, bool) {
 
 	return config.Client(c, tok), true
 }
+
+// TODO: write a new helper to fetch the UUID from the browser's cookie
+// QUESTION: what should the behaviour be if the cookie is expired/not present?
+// - i think it makes sense to "sorry, your session has expired" and redirect to login
+
+// but do we just return an error, for the helper function here?
+// how are we going to catch that in every one
+// of our handlers? maybe in ProtectedRoute?
