@@ -1,14 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans&display=swap");
 .container {
     display: flex;
-    font-family: "DM Sans", sans-serif;
-}
-
-#left {
-    flex: 1;
-    padding-left: 50px;
-}
-
-#right {
-    flex: 1;
+    justify-content: space-evenly;
 }

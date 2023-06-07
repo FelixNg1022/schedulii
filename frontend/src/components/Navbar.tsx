@@ -14,13 +14,18 @@ const Navbar = (): ReactElement => {
                         <NavLink to="/home">Home</NavLink>
                     </li>
                     <li>
-                        <NavLink to="/create-event"> Create New Event</NavLink>{" "}
+                        <NavLink to="/create-event"> New Event</NavLink>{" "}
                     </li>
                     <li>
-                        <NavLink to="/create-group"> Create New Group</NavLink>{" "}
+                        <NavLink to="/create-group"> New Group</NavLink>{" "}
                     </li>
                     <li>
-                        <button onClick={appContext?.onLogout}>Logout</button>
+                        <button
+                            className="active"
+                            onClick={appContext?.onLogout}
+                        >
+                            Logout
+                        </button>
                     </li>
                 </ul>
             </div>
