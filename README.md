@@ -20,9 +20,9 @@ To run a local copy of the server, you will need access to database and oauth cr
 ## Running the application
 To start building, running, or testing the app, refer to our Makefile which has all the entry points to app operations. 
 
-`make build_and_run`: build both frontend and backend, then run schedulii on localhost:8080.
+`make build_and_run_dev`: build both frontend and backend, then run schedulii on localhost:8080. Postgres and Redis will start using docker-compose
 
 `make ci`: run linters and static analysis tools on both the front and backend code.
 
-`make test_integration`: run integration test. 
-NOTE: You will require docker and the docker daemon to be running to properly run integration tests. We start up a local container for our database and test against it.
+`make test_integration ENV=test`: run integration test. 
+NOTE: You will require docker and the docker daemon to be running to properly run integration tests. We start up a local container for our database and test against it. 

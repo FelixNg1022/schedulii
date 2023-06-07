@@ -11,6 +11,8 @@ FRONTEND_DIR=./frontend
 
 build_and_run: build run
 
+build_and_run_dev: dependencies_setup build run
+
 build: build_frontend build_backend
 
 build_frontend:
@@ -76,20 +78,21 @@ test_unit_backend:
 	go test -v ./... && \
 	cd ..
 
-test_integration_backend: test_only
+test_integration_backend:
 	cd ${BACKEND_DIR} && \
 	go test -v -tags=integration ./... && \
 	cd ..
 
-test_integration: test_integration_setup test_integration_backend test_integration_teardown
+test_integration: dependencies_setup test_integration_backend dependencies_teardown
 
-test_integration_setup:
+dependencies_setup:
 	docker compose up -d
 
-test_integration_teardown:
+dependencies_teardown:
 	docker compose down --volumes --remove-orphans
 
 # When running make commands for testing, set flag to ENV=test
+# Currently unused since the default environment is development. Will be used once we deploy to prod.
 test_only:
 # A .env.test file mut exist with configs for testing
 ifeq (,$(wildcard .env.test))
