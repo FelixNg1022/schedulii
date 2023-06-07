@@ -46,5 +46,7 @@ func (r *Router) SetupRoutes() {
 		data.GET("/readUser", r.userHandler.HandleReadUser())
 		data.GET("/readGroup", r.groupHandler.HandleReadGroup())
 		data.GET("/readEvent", r.eventHandler.HandleReadEvent())
+
+		data.POST("/createGroup", r.groupHandler.HandleCreateGroup())
 	}
 }

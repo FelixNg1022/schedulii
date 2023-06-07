@@ -48,7 +48,7 @@ func TestGroupService(t *testing.T) {
 	initGroupServiceTest()
 
 	t.Run(
-		"CreateEvent group returns successfully",
+		"Create group returns successfully",
 		func(t *testing.T) {
 			mockCreateGroup = func(group models.Group) error {
 				return nil
@@ -60,7 +60,7 @@ func TestGroupService(t *testing.T) {
 	)
 
 	t.Run(
-		"CreateEvent group errors",
+		"Create group errors",
 		func(t *testing.T) {
 			mockCreateGroup = func(group models.Group) error {
 				return pgx.ErrNoRows
@@ -72,7 +72,7 @@ func TestGroupService(t *testing.T) {
 	)
 
 	t.Run(
-		"ReadEvent group returns successfully",
+		"Read group returns successfully",
 		func(t *testing.T) {
 			mockReadGroup = func(group models.Group) (models.Group, error) {
 				return group, nil
@@ -85,7 +85,7 @@ func TestGroupService(t *testing.T) {
 	)
 
 	t.Run(
-		"ReadEvent group errors",
+		"Read group errors",
 		func(t *testing.T) {
 			mockReadGroup = func(group models.Group) (models.Group, error) {
 				return group, pgx.ErrNoRows
@@ -97,7 +97,7 @@ func TestGroupService(t *testing.T) {
 	)
 
 	t.Run(
-		"UpdateEvent group returns successfully",
+		"Update group returns successfully",
 		func(t *testing.T) {
 			mockUpdateGroup = func(group models.Group) error {
 				return nil
@@ -109,7 +109,7 @@ func TestGroupService(t *testing.T) {
 	)
 
 	t.Run(
-		"UpdateEvent group errors",
+		"Update group errors",
 		func(t *testing.T) {
 			mockUpdateGroup = func(group models.Group) error {
 				return pgx.ErrNoRows

@@ -19,7 +19,7 @@ build_frontend:
 	cd ${FRONTEND_DIR} && \
 	npm run build
 
-build_run_backend: build_backend run
+build_run_backend: dependencies_setup build_backend run
 
 build_backend:
 	cd ${BACKEND_DIR} && \

@@ -9,10 +9,10 @@ import (
 	"log"
 	"testing"
 	"time"
-	
+
 	"schedulii/src/db"
 	"schedulii/src/models"
-	
+
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"
 )
