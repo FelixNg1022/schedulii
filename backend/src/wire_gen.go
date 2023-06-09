@@ -24,6 +24,10 @@ func InitializeApp() (ScheduliiApp, error) {
 	if err != nil {
 		return ScheduliiApp{}, err
 	}
+	client, err := db.NewRedisConnection()
+	if err != nil {
+		return ScheduliiApp{}, err
+	}
 	engine := gin.Default()
 	userRepository := repositories.NewUserRepository(pool)
 	userService := services.NewUserService(userRepository)
@@ -35,14 +39,15 @@ func InitializeApp() (ScheduliiApp, error) {
 	groupService := services.NewGroupService(groupRepository)
 	groupHandler := handlers.NewGroupHandler(groupService)
 	router := routes.NewRouter(engine, userHandler, eventHandler, groupHandler)
-	googleOauthHandler := handlers.NewGoogleOauthHandler()
+	sessionService := services.NewSessionService(client)
+	googleOauthHandler := handlers.NewGoogleOauthHandler(sessionService)
 	oauthRouter := routes.NewOauthRouter(engine, googleOauthHandler)
 	googleEventHandler := google.NewGoogleEventHandler()
 	googleRouter := routes.NewGoogleRouter(engine, googleEventHandler)
-	scheduliiApp := NewScheduliiApp(pool, engine, router, oauthRouter, googleRouter)
+	scheduliiApp := NewScheduliiApp(pool, client, engine, router, oauthRouter, googleRouter)
 	return scheduliiApp, nil
 }
 
 // wire.go:
 
-var AppSet = wire.NewSet(db.NewDatabaseConnection, gin.Default, repositories.NewEventRepository, wire.Bind(new(services.EventRepositor), new(*repositories.EventRepository)), services.NewEventService, wire.Bind(new(handlers.EventServicer), new(*services.EventService)), handlers.NewEventHandler, repositories.NewGroupRepository, wire.Bind(new(services.GroupRepositor), new(*repositories.GroupRepository)), services.NewGroupService, wire.Bind(new(handlers.GroupServicer), new(*services.GroupService)), handlers.NewGroupHandler, repositories.NewUserRepository, wire.Bind(new(services.UserRepositor), new(*repositories.UserRepository)), services.NewUserService, wire.Bind(new(handlers.UserServicer), new(*services.UserService)), handlers.NewUserHandler, handlers.NewGoogleOauthHandler, routes.NewRouter, routes.NewOauthRouter, google.NewGoogleCalendarHandler, google.NewGoogleEventHandler, routes.NewGoogleRouter, NewScheduliiApp)
+var AppSet = wire.NewSet(db.NewDatabaseConnection, db.NewRedisConnection, gin.Default, repositories.NewEventRepository, wire.Bind(new(services.EventRepositor), new(*repositories.EventRepository)), services.NewEventService, wire.Bind(new(handlers.EventServicer), new(*services.EventService)), handlers.NewEventHandler, repositories.NewGroupRepository, wire.Bind(new(services.GroupRepositor), new(*repositories.GroupRepository)), services.NewGroupService, wire.Bind(new(handlers.GroupServicer), new(*services.GroupService)), handlers.NewGroupHandler, repositories.NewUserRepository, wire.Bind(new(services.UserRepositor), new(*repositories.UserRepository)), services.NewUserService, wire.Bind(new(handlers.UserServicer), new(*services.UserService)), handlers.NewUserHandler, services.NewSessionService, wire.Bind(new(handlers.SessionServicer), new(*services.SessionService)), handlers.NewGoogleOauthHandler, routes.NewRouter, routes.NewOauthRouter, google.NewGoogleCalendarHandler, google.NewGoogleEventHandler, routes.NewGoogleRouter, NewScheduliiApp)

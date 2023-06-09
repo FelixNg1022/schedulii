@@ -1,3 +1,4 @@
+// go:build wireinject
 //go:build wireinject
 // +build wireinject
 
@@ -18,6 +19,7 @@ import (
 
 var AppSet = wire.NewSet(
 	db.NewDatabaseConnection,
+	db.NewRedisConnection,
 	gin.Default,
 
 	repositories.NewEventRepository,
@@ -38,6 +40,8 @@ var AppSet = wire.NewSet(
 	wire.Bind(new(handlers.UserServicer), new(*services.UserService)),
 	handlers.NewUserHandler,
 
+	services.NewSessionService,
+	wire.Bind(new(handlers.SessionServicer), new(*services.SessionService)),
 	handlers.NewGoogleOauthHandler,
 
 	routes.NewRouter,

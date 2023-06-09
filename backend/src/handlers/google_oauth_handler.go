@@ -4,18 +4,28 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
+	uuid2 "github.com/google/uuid"
 	"golang.org/x/oauth2"
 
+	"schedulii/src/models"
 	"schedulii/src/services/google_srv"
 	"schedulii/src/utils"
 )
 
-type GoogleOauthHandler struct{}
+type GoogleOauthHandler struct {
+	ss SessionServicer
+}
 
-func NewGoogleOauthHandler() GoogleOauthHandler {
-	return GoogleOauthHandler{}
+type SessionServicer interface {
+	CreateSession(sessionId string, userId string, token *oauth2.Token) (string, error)
+	GetSession(sessionId string) (models.Session, error)
+}
+
+func NewGoogleOauthHandler(ss SessionServicer) GoogleOauthHandler {
+	return GoogleOauthHandler{
+		ss: ss,
+	}
 }
 
 func (goh *GoogleOauthHandler) HandleLogin(c *gin.Context) {
@@ -26,7 +36,6 @@ func (goh *GoogleOauthHandler) HandleLogin(c *gin.Context) {
 }
 
 func (goh *GoogleOauthHandler) HandleCallback(c *gin.Context) {
-	session := sessions.Default(c)
 	status := c.Writer.Status()
 	if status != http.StatusOK {
 		log.Fatalf("Error on OAUTH redirect.")
@@ -35,18 +44,20 @@ func (goh *GoogleOauthHandler) HandleCallback(c *gin.Context) {
 	config := utils.ReadGoogleAPICredentials()
 
 	authCode := c.Request.URL.Query().Get("code")
-	// email := c.Request.URL.Query().Get("")
 	tok, err := config.Exchange(c, authCode)
 	if err != nil {
 		log.Fatalf("Unable to retrieve token from web.")
 	}
 
-	utils.SaveOauthTokenToSession(session, tok)
-
 	user := google_srv.GetGoogleUserData(tok)
-	jwtToken, err := utils.GenerateUserJWT(user.Email)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+	if user == nil || user.Email == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error retrieving user data": "nil user or email"})
 	}
-	c.Redirect(http.StatusSeeOther, "/?token="+jwtToken)
+
+	uuid, err := goh.ss.CreateSession(uuid2.New().String(), user.Email, tok)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error creating session": err.Error()})
+	}
+
+	c.Redirect(http.StatusSeeOther, "/?token="+uuid)
 }

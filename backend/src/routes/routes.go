@@ -34,12 +34,6 @@ func (r *Router) SetupRoutes() {
 
 	r.ginEngine.GET("/health", handlers.HealthCheck)
 
-	login := r.ginEngine.Group("/login")
-	{
-		login.POST("", handlers.Login)
-		login.POST("/validate", handlers.Validate)
-	}
-
 	data := r.ginEngine.Group("/data")
 	// data.Use(middleware.CheckAuthenticated)
 	{

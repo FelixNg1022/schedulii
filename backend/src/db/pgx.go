@@ -10,7 +10,7 @@ import (
 )
 
 func NewDatabaseConnection() (*pgxpool.Pool, error) {
-	connectionString := retrieveDatabaseURL("DATABASE_URL")
+	connectionString := retrieveEnvUrl("DATABASE_URL")
 	db, err := pgxpool.New(context.Background(), connectionString)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Unable to connect to database: %v\n", err)
@@ -19,10 +19,10 @@ func NewDatabaseConnection() (*pgxpool.Pool, error) {
 	return db, nil
 }
 
-func retrieveDatabaseURL(key string) string {
+func retrieveEnvUrl(key string) string {
 	url, ok := os.LookupEnv(key)
 	if !ok {
-		log.Fatalf("There is no database connection string")
+		log.Fatalf("There is no connection string for %s", key)
 	}
 	return url
 }
