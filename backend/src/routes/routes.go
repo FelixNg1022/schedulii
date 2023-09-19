@@ -8,23 +8,14 @@ import (
 )
 
 type Router struct {
-	ginEngine    *gin.Engine
-	userHandler  handlers.UserHandler
-	eventHandler handlers.EventHandler
-	groupHandler handlers.GroupHandler
+	ginEngine *gin.Engine
 }
 
 func NewRouter(
 	ginEngine *gin.Engine,
-	userHandler handlers.UserHandler,
-	eventHandler handlers.EventHandler,
-	groupHandler handlers.GroupHandler,
 ) Router {
 	return Router{
-		ginEngine:    ginEngine,
-		userHandler:  userHandler,
-		eventHandler: eventHandler,
-		groupHandler: groupHandler,
+		ginEngine: ginEngine,
 	}
 }
 
@@ -34,11 +25,5 @@ func (r *Router) SetupRoutes() {
 
 	r.ginEngine.GET("/health", handlers.HealthCheck)
 
-	data := r.ginEngine.Group("/data")
-	// data.Use(middleware.CheckAuthenticated)
-	{
-		data.GET("/readUser", r.userHandler.HandleReadUser())
-		data.GET("/readGroup", r.groupHandler.HandleReadGroup())
-		data.GET("/readEvent", r.eventHandler.HandleReadEvent())
-	}
+	r.ginEngine.Group("/data")
 }
