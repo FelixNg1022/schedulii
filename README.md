@@ -1,5 +1,7 @@
 # schedulii
 
+> **Original Contributors:** [Louie Weng](https://github.com/lourw), [Eric Lu](https://github.com/erickexinlu), [Britney Ng](https://github.com/britneyng), [Felix Ng](https://github.com/FelixNg1022)
+
 A web application that allows you to coordinate meeting times with your friends. We provide easy import from Google (Microsoft and other platforms are TBD) and a way to easily add new events into your calendars.
 
 ### Tools and construction
